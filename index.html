@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChaitiCart — Mini E-Commerce App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">Project 05 · Capstone</p>
+        <h1>ChaitiCart</h1>
+        <p class="subtitle">Curated workspace &amp; everyday tech essentials (Demo Store).</p>
+      </div>
+      <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+        Cart <span id="cart-count" class="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Category Filter & Catalogue -->
+    <section aria-labelledby="catalogue-title">
+      <div class="section-head">
+        <h2 id="catalogue-title">Product Catalogue</h2>
+        <div id="category-filters" class="category-filters" role="tablist" aria-label="Filter by category"></div>
+      </div>
+
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Shopping Cart Table -->
+    <section id="cart-section" class="cart-section" aria-labelledby="cart-title">
+      <div class="section-head">
+        <h2 id="cart-title">Shopping Cart</h2>
+        <button type="button" id="clear-cart-btn" class="btn-ghost" hidden>Clear Cart</button>
+      </div>
+
+      <div id="empty-cart-msg" class="empty-cart">
+        <p>Your cart is empty right now. Add a product from the catalogue above to get started.</p>
+      </div>
+
+      <div id="cart-content" hidden>
+        <div class="table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Line Total</th>
+                <th scope="col"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span id="delivery-label">Delivery Fee (Free over ₹2,000)</span>
+              <span id="summary-delivery">₹0.00</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Grand Total</span>
+              <span id="summary-total">₹0.00</span>
+            </div>
+          </div>
+
+          <button type="button" id="checkout-btn" class="btn btn-primary btn-lg">
+            Checkout Preview
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native HTML <dialog> Modal Checkout Preview -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <span class="demo-badge">Demonstration Only — No Payment Taken</span>
+          <h2 id="dialog-title">Order Summary Preview</h2>
+        </div>
+        <button type="button" id="close-dialog-btn" class="btn-icon" aria-label="Close checkout preview">✕</button>
+      </div>
+
+      <p class="dialog-note">
+        This is a frontend practice project. No card details are requested and no real order is placed.
+      </p>
+
+      <div id="dialog-items" class="dialog-items"></div>
+
+      <div class="dialog-totals">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="dialog-subtotal">₹0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span id="dialog-delivery">₹0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Grand Total</span>
+          <span id="dialog-total">₹0.00</span>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="continue-shopping-btn" class="btn btn-outline">Continue Shopping</button>
+        <button type="button" id="confirm-demo-btn" class="btn btn-primary">Confirm Demo Order</button>
+      </div>
+      <p id="demo-confirmation" class="demo-confirmation" hidden>
+        Demo order recorded! Thanks for testing ChaitiCart.
+      </p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
